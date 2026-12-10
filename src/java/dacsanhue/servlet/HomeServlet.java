@@ -1,0 +1,36 @@
+package dacsanhue.servlet;
+import dacsanhue.dao.ProductDAO;
+import jakarta.servlet.*; import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.*; import java.io.IOException; import java.util.*; import dacsanhue.model.*;
+import dacsanhue.dao.ProductDAO;
+/** Controller trang chu: nhan request, goi DAO, dat du lieu vao request, forward sang JSP (View). */
+@WebServlet(name="HomeServlet",urlPatterns={"/home",""})
+public class HomeServlet extends HttpServlet {
+ private final ProductDAO dao=new ProductDAO();
+ protected void doGet(HttpServletRequest req,HttpServletResponse resp) throws ServletException,IOException {
+  String keyword=req.getParameter("keyword");
+  String category=req.getParameter("category");
+  List<Product> products;
+  if(keyword!=null && !keyword.isBlank()) products=dao.search(keyword);
+  else if(category!=null && !category.isBlank()) products=dao.getByCategory(category);
+  else products=dao.getAll();
+  String sort=req.getParameter("sort");
+  if("priceAsc".equals(sort)) products.sort(Comparator.comparingLong(Product::getPrice));
+  else if("priceDesc".equals(sort)) products.sort(Comparator.comparingLong(Product::getPrice).reversed());
+  else if("name".equals(sort)) products.sort(Comparator.comparing(Product::getName));
+  req.setAttribute("products",products);
+  req.setAttribute("keyword",keyword); req.setAttribute("category",category); req.setAttribute("sort",sort);
+  // Du lieu cho ngan keo gio hang tren trang chu
+  Map<Integer,Integer> cart=(Map<Integer,Integer>)req.getSession().getAttribute("cart");
+  List<CartItem> items=new ArrayList<>(); long total=0; int count=0;
+  if(cart!=null) for(var e:cart.entrySet()){ Product pr=dao.getById(e.getKey());
+   if(pr!=null){ CartItem i=new CartItem(pr,e.getValue()); items.add(i); total+=i.getSubtotalValue(); count+=e.getValue(); } }
+  long ship=(total==0||total>=300000)?0:30000;
+  req.setAttribute("cartItems",items); req.setAttribute("cartCount",count);
+  req.setAttribute("cartSubtotal",String.format("%,d đ",total).replace(',','.'));
+  req.setAttribute("cartShip",ship==0?"Miễn phí":String.format("%,d đ",ship).replace(',','.'));
+  req.setAttribute("cartTotal",String.format("%,d đ",total+ship).replace(',','.'));
+  req.setAttribute("cartTotalValue",total+ship);
+  req.getRequestDispatcher("/views/home.jsp").forward(req,resp);
+ }
+}
