@@ -22,7 +22,8 @@
 <button onclick="showTab('voucher',this)">Quản lý voucher</button>
 <button onclick="showTab('danhgia',this)">Đánh giá</button>
 <button onclick="showTab('danhmuc',this)">Quản lý danh mục</button>
-<button onclick="showTab('tinnhan',this)">Tin nhắn khách hàng</button></div>
+<button onclick="showTab('tinnhan',this)">Tin nhắn khách hàng</button>
+<button onclick="showTab('gopy',this)">Góp ý khách hàng</button></div>
 
 <section class="tabPane" id="tongquan"><h2>Doanh thu</h2>
 <p>Tổng doanh thu từ các đơn hàng: <b class="price">${revenue}</b></p>
@@ -158,6 +159,11 @@
 <input name="message" required placeholder="Nhập tin nhắn trả lời khách..." autocomplete="off">
 <button>Gửi</button></form>
 </div></div></section>
+<section class="tabPane" id="gopy" hidden><h2>Góp ý khách hàng</h2>
+<table><tr><th>Khách hàng</th><th>Đánh giá</th><th>Nội dung góp ý</th><th>Thời gian</th></tr>
+<c:forEach var="f" items="${feedbacks}"><tr><td>${f.customerName}</td><td>${f.rating} sao</td>
+<td>${f.content}</td><td>${f.createdAt}</td></tr></c:forEach></table>
+<c:if test="${empty feedbacks}"><p class="empty">Chưa có góp ý nào.</p></c:if></section>
 </main>
 <script>
 function showTab(id,btn){document.querySelectorAll('.tabPane').forEach(p=>p.hidden=p.id!==id);

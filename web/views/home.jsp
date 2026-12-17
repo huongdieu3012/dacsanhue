@@ -97,6 +97,16 @@ xem chi tiết, thêm vào giỏ, đặt hàng COD và trò chuyện với chatb
 <details><summary>Thời gian giao hàng bao lâu?</summary><p>Shop giao hàng toàn quốc trong 2-4 ngày. Đơn từ 300.000đ được miễn phí ship.</p></details>
 </div></section>
 
+<section id="feedback"><div class="wrap"><h2>Góp ý cho shop</h2>
+<p class="sub">Ý kiến của bạn giúp Huế Vị phục vụ tốt hơn.</p>
+<c:if test="${param.feedback=='ok'}"><p style="color:#7ee2a8">Cảm ơn bạn đã gửi góp ý cho shop.</p></c:if>
+<form class="form" method="post" action="${pageContext.request.contextPath}/feedback" style="max-width:560px;margin:auto">
+<input name="customerName" placeholder="Tên của bạn" value="${sessionScope.userName}">
+<select name="rating"><option value="5">5 sao - Rất hài lòng</option>
+<option value="4">4 sao - Hài lòng</option><option value="3">3 sao - Bình thường</option>
+<option value="2">2 sao - Chưa hài lòng</option><option value="1">1 sao - Rất chưa hài lòng</option></select>
+<textarea name="content" required rows="4" placeholder="Nội dung góp ý về sản phẩm, giao hàng, phục vụ..."></textarea>
+<button>Gửi góp ý</button></form></div></section>
 <footer id="lien-he"><div class="wrap"><div class="cols">
 <div><h3>Huế Vị</h3><p>Đặc sản cố đô Huế, chọn lọc từ những làng nghề lâu đời và giao tận nhà trên toàn quốc.</p></div>
 <div><h3>Liên kết</h3><p><a href="#san-pham">Sản phẩm</a><br><a href="#gioi-thieu">Giới thiệu</a><br><a href="#faq">Hỏi đáp</a></p></div>

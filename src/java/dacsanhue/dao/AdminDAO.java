@@ -53,6 +53,21 @@ public class AdminDAO {
    ps.setInt(1,id);ps.setString(2,customerName);ps.executeUpdate();
   }catch(Exception e){}
  }
+ public void insertFeedback(String name,int rating,String content){
+  exec("INSERT INTO feedbacks(customer_name,rating,content) VALUES(?,?,?)",
+   name,String.valueOf(rating),content);
+ }
+ public java.util.List<dacsanhue.model.Feedback> getFeedbacks(){
+  java.util.List<dacsanhue.model.Feedback> list=new java.util.ArrayList<>();
+  try(Connection c=DBConnection.getConnection();
+   PreparedStatement ps=c.prepareStatement("SELECT * FROM feedbacks ORDER BY id DESC");
+   ResultSet rs=ps.executeQuery()){
+   while(rs.next()) list.add(new dacsanhue.model.Feedback(rs.getInt("id"),
+    rs.getString("customer_name"),rs.getInt("rating"),rs.getString("content"),
+    String.valueOf(rs.getTimestamp("created_at"))));
+  }catch(Exception e){}
+  return list;
+ }
  public long getRevenue(){ return getOrders().stream().mapToLong(Order::getTotal).sum(); }
 
  public List<User> getUsers(){

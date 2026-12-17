@@ -15,6 +15,7 @@ public class AdminServlet extends HttpServlet {
   req.setAttribute("users",adminDao.getUsers());
   req.setAttribute("vouchers",adminDao.getVouchers());
   req.setAttribute("reviews",adminDao.getReviews());
+  req.setAttribute("feedbacks",adminDao.getFeedbacks());
   req.setAttribute("categories",categoryDao.getAll());
   java.util.List<Message> allMessages=adminDao.getMessages();
   req.setAttribute("messages",allMessages);
