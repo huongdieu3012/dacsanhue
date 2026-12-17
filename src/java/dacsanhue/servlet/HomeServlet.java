@@ -3,9 +3,6 @@ import dacsanhue.dao.*;
 import dacsanhue.model.Voucher;
 import jakarta.servlet.*; import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.*; import java.io.IOException; import java.util.*; import dacsanhue.model.*;
-import dacsanhue.dao.*;
-import dacsanhue.model.Voucher;
-/** Controller trang chu: nhan request, goi DAO, dat du lieu vao request, forward sang JSP (View). */
 @WebServlet(name="HomeServlet",urlPatterns={"/home",""})
 public class HomeServlet extends HttpServlet {
  private final ProductDAO dao=new ProductDAO();
@@ -41,6 +38,8 @@ public class HomeServlet extends HttpServlet {
   req.setAttribute("cartTotal",String.format("%,d đ",total+ship-discount).replace(',','.'));
   req.setAttribute("cartTotalValue",total+ship-discount);
   req.setAttribute("reviews",new AdminDAO().getReviews());
+  req.setAttribute("feedbacks",new AdminDAO().getFeedbacks());
+  req.setAttribute("categories",new CategoryDAO().getAll());
   req.getRequestDispatcher("/views/home.jsp").forward(req,resp);
  }
 }

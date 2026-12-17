@@ -1,9 +1,6 @@
 package dacsanhue.dao;
 import dacsanhue.model.Product;
 import java.sql.*; import java.util.*;
-/** DAO: toan bo truy van JDBC nam o day, Servlet khong viet SQL.
- *  Neu chua cai/import MySQL, web dung du lieu mau du phong de van demo duoc;
- *  khi MySQL san sang thi tu dong doc/ghi database that. */
 public class ProductDAO {
  private static final List<Product> SAMPLE=new ArrayList<>(List.of(
   new Product(1,"Mè Xửng Huế","Quà Huế",35000,"Dẻo thơm vị mè, đậu phộng, đặc sản lâu đời của cố đô.","🍬",100),

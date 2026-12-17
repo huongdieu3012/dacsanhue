@@ -82,13 +82,6 @@ xem chi tiết, thêm vào giỏ, đặt hàng COD và trò chuyện với chatb
 <p>Hàng lỗi do vận chuyển, rách bao bì hoặc sai món được đổi mới 100% hoặc hoàn tiền. Chỉ cần nhắn qua chatbox ở góc phải màn hình.</p></div>
 </div></div></section>
 
-<section style="background:var(--surface2)"><div class="wrap">
-<h2 class="sectionTitle">Khách hàng nói gì</h2><p class="sectionSub">Cảm nhận của khách hàng về sản phẩm và dịch vụ của Huế Vị.</p>
-<div class="infoGrid">
-<div class="infoCard review"><div class="stars">★★★★★</div><p>“Mè xửng dẻo thơm, đóng gói đẹp, giao hàng nhanh.”</p><b>Chị Lan — Hà Nội</b></div>
-<div class="infoCard review"><div class="stars">★★★★☆</div><p>“Tôm chua đúng vị Huế, ăn với thịt luộc rất hợp.”</p><b>Anh Tuấn — Đà Nẵng</b></div>
-<div class="infoCard review"><div class="stars">★★★★★</div><p>“Chatbox trả lời nhanh, đặt hàng đơn giản.”</p><b>Chị Mai — TP. Hồ Chí Minh</b></div>
-</div></div></section>
 
 <section id="faq"><div class="wrap"><h2 class="sectionTitle">Câu hỏi thường gặp</h2>
 <details><summary>Phí giao hàng là bao nhiêu?</summary><p>Phí ship 30.000đ cho đơn dưới 300.000đ, miễn phí ship cho đơn từ 300.000đ.</p></details>
@@ -97,7 +90,8 @@ xem chi tiết, thêm vào giỏ, đặt hàng COD và trò chuyện với chatb
 <details><summary>Thời gian giao hàng bao lâu?</summary><p>Shop giao hàng toàn quốc trong 2-4 ngày. Đơn từ 300.000đ được miễn phí ship.</p></details>
 </div></section>
 
-<section id="feedback"><div class="wrap"><div class="feedbackCard">
+<section id="feedback"><div class="wrap"><div class="feedbackLayout">
+<div class="feedbackCard">
 <h2>Góp ý cho shop</h2>
 <p class="sub">Ý kiến của bạn giúp Huế Vị phục vụ tốt hơn.</p>
 <c:if test="${param.feedback=='ok'}"><p class="feedbackOk">Cảm ơn bạn đã gửi góp ý cho shop.</p></c:if>
@@ -114,7 +108,23 @@ xem chi tiết, thêm vào giỏ, đặt hàng COD và trò chuyện với chatb
 </div>
 <label>Nội dung góp ý</label>
 <textarea name="content" required rows="4" placeholder="Nội dung góp ý về sản phẩm, giao hàng, phục vụ..."></textarea>
-<button>Gửi góp ý</button></form></div></div></section>
+<button>Gửi góp ý</button></form></div>
+<div class="feedbackListCard">
+<h2>Khách hàng nói gì</h2>
+<p class="sub">Cảm nhận của khách hàng về sản phẩm và dịch vụ của Huế Vị.</p>
+<div class="feedbackList">
+<div class="feedbackItem"><div class="feedbackStars">★★★★★</div>
+<p>“Mè xửng dẻo thơm, đóng gói đẹp, giao hàng nhanh.”</p><b>Chị Lan — Hà Nội</b></div>
+<div class="feedbackItem"><div class="feedbackStars">★★★★☆</div>
+<p>“Tôm chua đúng vị Huế, ăn với thịt luộc rất hợp.”</p><b>Anh Tuấn — Đà Nẵng</b></div>
+<div class="feedbackItem"><div class="feedbackStars">★★★★★</div>
+<p>“Chatbox trả lời nhanh, đặt hàng đơn giản.”</p><b>Chị Mai — TP. Hồ Chí Minh</b></div>
+<c:forEach var="f" items="${feedbacks}">
+<div class="feedbackItem"><div class="feedbackStars">${f.rating==5?'★★★★★':f.rating==4?'★★★★☆':f.rating==3?'★★★☆☆':f.rating==2?'★★☆☆☆':'★☆☆☆☆'}</div>
+<p>“${f.content}”</p><b>${f.customerName}</b></div>
+</c:forEach>
+</div></div>
+</div></div></section>
 <footer id="lien-he"><div class="wrap"><div class="cols">
 <div><h3>Huế Vị</h3><p>Đặc sản cố đô Huế, chọn lọc từ những làng nghề lâu đời và giao tận nhà trên toàn quốc.</p></div>
 <div><h3>Liên kết</h3><p><a href="#san-pham">Sản phẩm</a><br><a href="#gioi-thieu">Giới thiệu</a><br><a href="#faq">Hỏi đáp</a></p></div>
