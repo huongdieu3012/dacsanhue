@@ -97,16 +97,24 @@ xem chi tiết, thêm vào giỏ, đặt hàng COD và trò chuyện với chatb
 <details><summary>Thời gian giao hàng bao lâu?</summary><p>Shop giao hàng toàn quốc trong 2-4 ngày. Đơn từ 300.000đ được miễn phí ship.</p></details>
 </div></section>
 
-<section id="feedback"><div class="wrap"><h2>Góp ý cho shop</h2>
+<section id="feedback"><div class="wrap"><div class="feedbackCard">
+<h2>Góp ý cho shop</h2>
 <p class="sub">Ý kiến của bạn giúp Huế Vị phục vụ tốt hơn.</p>
-<c:if test="${param.feedback=='ok'}"><p style="color:#7ee2a8">Cảm ơn bạn đã gửi góp ý cho shop.</p></c:if>
-<form class="form" method="post" action="${pageContext.request.contextPath}/feedback" style="max-width:560px;margin:auto">
+<c:if test="${param.feedback=='ok'}"><p class="feedbackOk">Cảm ơn bạn đã gửi góp ý cho shop.</p></c:if>
+<form class="feedbackForm" method="post" action="${pageContext.request.contextPath}/feedback">
+<label>Tên của bạn</label>
 <input name="customerName" placeholder="Tên của bạn" value="${sessionScope.userName}">
-<select name="rating"><option value="5">5 sao - Rất hài lòng</option>
-<option value="4">4 sao - Hài lòng</option><option value="3">3 sao - Bình thường</option>
-<option value="2">2 sao - Chưa hài lòng</option><option value="1">1 sao - Rất chưa hài lòng</option></select>
+<label>Bạn hài lòng ở mức nào?</label>
+<div class="starPick">
+<label><input type="radio" name="rating" value="5" checked><span>★</span></label>
+<label><input type="radio" name="rating" value="4"><span>★</span></label>
+<label><input type="radio" name="rating" value="3"><span>★</span></label>
+<label><input type="radio" name="rating" value="2"><span>★</span></label>
+<label><input type="radio" name="rating" value="1"><span>★</span></label>
+</div>
+<label>Nội dung góp ý</label>
 <textarea name="content" required rows="4" placeholder="Nội dung góp ý về sản phẩm, giao hàng, phục vụ..."></textarea>
-<button>Gửi góp ý</button></form></div></section>
+<button>Gửi góp ý</button></form></div></div></section>
 <footer id="lien-he"><div class="wrap"><div class="cols">
 <div><h3>Huế Vị</h3><p>Đặc sản cố đô Huế, chọn lọc từ những làng nghề lâu đời và giao tận nhà trên toàn quốc.</p></div>
 <div><h3>Liên kết</h3><p><a href="#san-pham">Sản phẩm</a><br><a href="#gioi-thieu">Giới thiệu</a><br><a href="#faq">Hỏi đáp</a></p></div>

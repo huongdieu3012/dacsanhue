@@ -215,3 +215,22 @@ border:1px dashed #a678e8;border-radius:12px;padding:11px 13px}
 .chatSend{display:flex;gap:10px;padding:14px;border-top:1px solid var(--border)}
 .chatSend input{flex:1;border-radius:999px;padding:12px 18px}
 @media(max-width:760px){.messenger{grid-template-columns:1fr}.chatList{border-right:0;border-bottom:1px solid var(--border)}}
+
+#feedback{padding:44px 0}
+.feedbackCard{max-width:520px;margin:auto;background:linear-gradient(160deg,#2a1745,#1b0f30);border-radius:20px;padding:24px;color:#fff}
+.feedbackCard h2{text-align:center;margin:0 0 8px;color:#f5d67b}
+.feedbackCard .sub{text-align:center;color:#cdbcf5}
+.feedbackOk{text-align:center;color:#7ee2a8;font-weight:700}
+.feedbackForm{background:rgba(255,255,255,.06);border:1px solid rgba(196,181,253,.35);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+.feedbackForm label{font-weight:700;color:#e9e2ff}
+.feedbackForm input,.feedbackForm textarea{width:100%;box-sizing:border-box;border:1.5px solid rgba(196,181,253,.4);border-radius:12px;padding:10px 13px;font:inherit;color:#fff;background:rgba(0,0,0,.35)}
+.feedbackForm input:focus,.feedbackForm textarea:focus{outline:none;border-color:#a78bfa;box-shadow:0 0 0 3px rgba(167,139,250,.25)}
+.feedbackForm button{background:linear-gradient(90deg,#8b5cf6,#d4a017);color:#fff;border:0;border-radius:999px;padding:11px;font-size:15px;font-weight:800;cursor:pointer;margin-top:6px}
+.starPick{display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:4px}
+.starPick input{display:none}
+.starPick span{font-size:28px;color:#5b4a7a;cursor:pointer;line-height:1}
+.starPick label:hover span,.starPick label:hover~label span{color:#facc15}
+.starPick input:checked~span{color:#facc15}
+.starPick label:has(input:checked) span,.starPick label:has(input:checked)~label span{color:#facc15}
+
+.feedbackForm input::placeholder,.feedbackForm textarea::placeholder{color:#9d8fc4}
