@@ -10,3 +10,14 @@ async function sendChat(){const input=document.getElementById('chatText');const 
  const data=await res.json();
  box.innerHTML+='<div class="bot"></div>';box.lastChild.textContent=data.reply;
  box.scrollTop=box.scrollHeight;}
+
+let lastAdminId=0;
+async function pollChat(){if(!document.getElementById('chatMsgs'))return;try{
+ const res=await fetch(CTX+'/chat?after='+lastAdminId);
+ const list=await res.json();const box=document.getElementById('chatMsgs');
+ list.forEach(m=>{lastAdminId=Math.max(lastAdminId,m.id);
+  box.innerHTML+='<div class="bot"></div>';
+  box.lastChild.textContent='Admin: '+m.message;});
+ if(list.length)box.scrollTop=box.scrollHeight;
+}catch(e){}}
+setInterval(pollChat,5000);pollChat();

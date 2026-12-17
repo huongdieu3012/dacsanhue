@@ -71,7 +71,7 @@ transition:right .3s;display:flex;flex-direction:column;box-shadow:-14px 0 40px 
 .qty button{width:28px;height:28px;padding:0;border-radius:50%;background:var(--surface2);color:var(--purple-dark)}
 .drawerFoot{padding:18px 20px;border-top:1px solid var(--border);background:var(--surface2)}
 .drawerFoot p{display:flex;justify-content:space-between;margin:7px 0}.drawerFoot .grand{font-size:19px;font-weight:800}
-.drawerFoot button{width:100%;margin-top:12px;padding:14px}.hint{color:var(--gold);font-size:13px}
+.hint{color:var(--gold);font-size:13px}
 /* Modal */
 .modal{display:none;position:fixed;inset:0;background:rgba(20,8,38,.6);z-index:50;align-items:center;justify-content:center;padding:16px}
 .modalCard{background:var(--surface);border-radius:20px;max-width:520px;width:100%;overflow:hidden;position:relative;max-height:92dvh;overflow-y:auto}
@@ -80,10 +80,10 @@ transition:right .3s;display:flex;flex-direction:column;box-shadow:-14px 0 40px 
 .form{display:grid;gap:11px}.form input{padding:13px;border:1px solid var(--border);border-radius:12px;
 background:var(--surface);color:var(--text);font-family:inherit;font-size:15px}
 /* Chatbox */
-#chatBtn{position:fixed;right:22px;bottom:22px;width:60px;height:60px;border-radius:50%;z-index:45;
+#chatBtn{position:fixed;left:22px;bottom:22px;width:60px;height:60px;border-radius:50%;z-index:45;
 background:linear-gradient(135deg,#a678e8,#7b4bc4);font-size:26px;padding:0;box-shadow:0 12px 28px rgba(61,26,94,.4)}
 #chatBtn .dot{position:absolute;right:2px;top:2px;width:14px;height:14px;border-radius:50%;background:var(--green);border:2px solid #fff}
-#chatBox{display:none;position:fixed;right:22px;bottom:94px;width:min(370px,94vw);height:min(540px,78dvh);
+#chatBox{display:none;position:fixed;left:22px;bottom:94px;width:min(370px,94vw);height:min(540px,78dvh);
 background:var(--surface);border-radius:20px;box-shadow:0 20px 50px rgba(0,0,0,.3);z-index:45;overflow:hidden;flex-direction:column}
 #chatHead{background:linear-gradient(135deg,#5b2a86,#3d1a5e);color:#fff;padding:15px 17px;
 display:flex;align-items:center;gap:11px;font-weight:700}
@@ -114,3 +114,104 @@ td,th{padding:13px;border-bottom:1px solid var(--border);text-align:left}
 display:flex;align-items:center;justify-content:center;font-size:27px;margin-bottom:20px}
 .whyCard h3{font-family:'Be Vietnam Pro',sans-serif;font-size:21px;margin:0 0 13px;color:#fff}
 .whyCard p{color:#cfc3e8;line-height:1.7;margin:0}
+
+/* Trang quan ly + danh gia */
+.statGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:22px 0}
+.statCard{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px}
+.statCard span{color:var(--muted);font-size:14px}.statCard b{display:block;font-size:28px;margin-top:7px;color:#c9aef5}
+.tabs{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:20px}
+.tabs button{background:var(--surface2);color:var(--text)}
+.tabs button.active{background:#a678e8;color:#fff}
+.tabPane{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:22px;overflow-x:auto}
+.adminForm{max-width:520px;margin-bottom:22px}.adminThumb{width:58px;height:58px;object-fit:cover;border-radius:10px}
+select{padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text);font-family:inherit}
+.reviewItem{border-bottom:1px solid var(--border);padding:11px 0}
+.reviewItem p{color:var(--muted);margin:5px 0 0;line-height:1.55}.stars{color:var(--gold-btn);letter-spacing:2px}
+.voucherForm{display:flex;gap:8px;margin:12px 0}.voucherForm input{flex:1;padding:11px;border:1px solid var(--border);
+border-radius:999px;background:var(--surface);color:var(--text);font-family:inherit}
+
+.payOption{display:flex;gap:11px;align-items:center;border:1px solid var(--border);border-radius:14px;
+padding:14px;cursor:pointer;background:var(--surface2)}
+.payOption:has(input:checked){border-color:#a678e8;box-shadow:0 0 0 2px #a678e855}
+#qrBox{text-align:center;border:1px dashed var(--border);border-radius:16px;padding:18px}
+#qrBox img{background:#fff;padding:10px;border-radius:14px}
+
+.checkoutGrid{display:grid;grid-template-columns:1.55fr 1fr;gap:22px;align-items:start}
+.checkoutCard{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:24px;margin-bottom:22px}
+.formGrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.formGrid label,.fullLabel{display:grid;gap:7px;margin-bottom:16px;color:var(--text)}
+.formGrid input,.fullLabel input,.fullLabel textarea{padding:13px;border:1px solid var(--border);
+border-radius:10px;background:var(--surface2);color:var(--text);font-family:inherit}
+.summaryItem{display:grid;grid-template-columns:1fr auto auto;gap:16px;padding:13px 0;border-bottom:1px solid var(--border)}
+.summaryRow{display:flex;justify-content:space-between;margin:13px 0}
+.totalRow{font-size:21px;border-top:1px solid var(--border);padding-top:16px}
+.orderBtn{width:100%;padding:16px;font-size:17px}
+@media(max-width:850px){.checkoutGrid,.formGrid{grid-template-columns:1fr}}
+
+.passwordField{position:relative;display:flex}
+.passwordField input{flex:1;padding-right:52px}
+.eyeBtn{position:absolute;right:6px;top:50%;transform:translateY(-50%);
+background:transparent;border:0;font-size:19px;padding:7px;cursor:pointer}
+
+.voucherList{display:grid;gap:8px;margin-bottom:12px}
+.voucherChip{text-align:left;background:var(--surface2);color:var(--text);
+border:1px dashed #a678e8;border-radius:12px;padding:11px 13px}
+.voucherChip:hover{border-color:var(--gold-btn)}
+
+.messageList{display:grid;gap:10px;max-height:480px;overflow-y:auto;margin-bottom:20px}
+.messageItem{background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:13px 16px}
+.messageItem.admin{border-color:#a678e8;margin-left:60px}
+.messageItem p{margin:6px 0 0;line-height:1.55}
+
+.drawerClose{width:40px;height:40px;padding:0;border-radius:50%;background:transparent;border:2px solid var(--text);color:var(--text);font-size:17px}
+.cartItemRow{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px}
+.qtyBox{display:flex;align-items:center;gap:14px;border:1px solid var(--border);border-radius:10px;padding:7px 14px}
+.qtyBox form{margin:0}
+.qtyBox button{width:auto;height:auto;padding:0;background:transparent;color:var(--text);font-size:19px;border:none}
+.cartItemActions{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.cartCancel{background:transparent;border:none;color:var(--muted);padding:0;font-size:14px}
+.cartEdit{background:transparent;border:none;color:var(--gold);padding:0;font-size:15px;font-weight:700}
+.drawerFoot .grand small{color:var(--gold);font-size:13px;font-weight:600}
+.drawerBtns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.addMoreBtn{padding:16px;border-radius:12px;background:transparent;border:1.5px solid var(--border);color:var(--text);font-size:16px;font-weight:700}
+.payBtn{display:block;padding:16px;border-radius:12px;background:linear-gradient(135deg,#7b3fc4,#5b2a86);color:#fff;text-align:center;text-decoration:none;font-size:17px;font-weight:800}
+
+#cartToast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,16px);background:#221735;color:#fff;border:1px solid #a678e8;padding:13px 22px;border-radius:999px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:60;box-shadow:0 12px 32px rgba(0,0,0,.35)}
+#cartToast.show{opacity:1;transform:translate(-50%,0)}
+
+#drawer .cartItemRow{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#drawer .qtyBox{display:flex;align-items:center;gap:14px;border:1px solid var(--border);border-radius:10px;padding:7px 14px}
+#drawer .qtyBox form{margin:0}
+#drawer .qtyBox button{background:transparent;color:var(--text);border:none;padding:0;border-radius:0;font-size:19px}
+#drawer .cartItemActions{display:flex;justify-content:space-between;align-items:center}
+#drawer .cartCancel{background:transparent;border:none;color:var(--muted);padding:0;border-radius:0}
+#drawer .cartEdit{background:transparent;border:none;color:var(--gold);padding:0;border-radius:0}
+
+.orderStatus{display:inline-block;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:700;background:rgba(167,139,250,.2);color:#c4b5fd}
+.orderStatus.shipping{background:rgba(250,204,21,.18);color:#fde68a}
+.orderStatus.done{background:rgba(74,222,128,.18);color:#86efac}
+.orderStatus.cancel{background:rgba(248,113,113,.18);color:#fca5a5}
+.orderSteps{display:flex;gap:6px;margin-top:8px}
+.orderSteps span{font-size:11px;color:var(--muted);border-top:3px solid var(--border);padding-top:4px;min-width:52px}
+.orderSteps span.on{color:var(--gold);border-top-color:var(--gold);font-weight:700}
+
+.messenger{display:grid;grid-template-columns:280px 1fr;gap:0;border:1px solid var(--border);border-radius:18px;overflow:hidden;background:var(--surface);min-height:560px}
+.chatList{border-right:1px solid var(--border);padding:16px;background:rgba(0,0,0,.18)}
+.chatList h3{margin:0 0 14px}
+.chatPerson{display:flex;gap:12px;align-items:center;padding:12px;border-radius:14px;color:var(--text);text-decoration:none}
+.chatPerson:hover,.chatPerson.active{background:rgba(167,139,250,.22)}
+.chatPerson small{color:var(--muted)}
+.chatAvatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#8b5cf6,#ec4899);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}
+.chatWindow{display:flex;flex-direction:column;min-width:0}
+.chatHead{display:flex;gap:12px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--border)}
+.chatHead small{color:#86efac}
+.chatBody{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:10px;max-height:460px}
+.bubbleRow{display:flex}
+.bubbleRow.mine{justify-content:flex-end}
+.bubble{max-width:68%;background:var(--surface2);color:var(--text);padding:10px 14px;border-radius:18px 18px 18px 4px}
+.bubble.mine{background:#8b5cf6;color:#fff;border-radius:18px 18px 4px 18px}
+.bubble p{margin:0}
+.bubble small{opacity:.65;font-size:11px}
+.chatSend{display:flex;gap:10px;padding:14px;border-top:1px solid var(--border)}
+.chatSend input{flex:1;border-radius:999px;padding:12px 18px}
+@media(max-width:760px){.messenger{grid-template-columns:1fr}.chatList{border-right:0;border-bottom:1px solid var(--border)}}

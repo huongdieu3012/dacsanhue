@@ -6,7 +6,15 @@
 <header><div class="nav"><a class="logo" href="${pageContext.request.contextPath}/home"><span class="logoMark">H</span>Huế Vị</a>
 <nav><a href="${pageContext.request.contextPath}/home#san-pham">Sản phẩm</a><a href="${pageContext.request.contextPath}/home#gioi-thieu">Giới thiệu</a>
 <a href="${pageContext.request.contextPath}/home#faq">Hỏi đáp</a><a href="${pageContext.request.contextPath}/home#lien-he">Liên hệ</a>
-<a href="${pageContext.request.contextPath}/admin">Quản trị</a></nav>
+<c:if test="${not empty sessionScope.admin}"><a href="${pageContext.request.contextPath}/admin">Quản trị</a></c:if>
+<c:if test="${empty sessionScope.userName}">
+<a href="${pageContext.request.contextPath}/auth?mode=login">Đăng nhập</a>
+<a href="${pageContext.request.contextPath}/auth?mode=register">Đăng ký</a></c:if>
+<c:if test="${not empty sessionScope.userName}">
+<a href="${pageContext.request.contextPath}/auth?mode=account">Tài khoản (${sessionScope.userName})</a>
+<a href="#" onclick="document.getElementById('cartToast').classList.remove('show');document.getElementById('logoutForm').submit();return false;">Đăng xuất</a></c:if></nav>
+<form id="logoutForm" method="post" action="${pageContext.request.contextPath}/auth" hidden>
+<input type="hidden" name="action" value="logout"></form>
 <button class="cartBtn" onclick="openCart()">Giỏ hàng
 <c:if test="${cartCount>0}"><span class="cartBadge">${cartCount}</span></c:if></button></div></header>
 
@@ -16,7 +24,7 @@
 <p>Huế Vị mang đến những đặc sản trứ danh của xứ Huế: mè xửng dẻo thơm, bánh bột lọc trong veo, tôm chua đậm đà và trà cung đình thanh mát.</p>
 <div class="cta"><a href="#san-pham"><button class="gold">Khám phá sản phẩm</button></a>
 <a href="#gioi-thieu"><button class="outline">Giới thiệu</button></a></div>
-<div class="stats"><div><b>8+</b><span>Sản phẩm đặc sản</span></div>
+<div class="stats"><div><b>11+</b><span>Sản phẩm đặc sản</span></div>
 <div><b>4/5</b><span>Đánh giá khách hàng</span></div><div><b>24/7</b><span>Chatbox tư vấn</span></div></div>
 </div></div></div>
 
@@ -32,20 +40,19 @@
 <option value="name" ${sort=='name'?'selected':''}>Tên A-Z</option></select>
 <button>Tìm kiếm</button></form>
 <div class="chips">
-<a class="${empty category?'active':''}" href="${pageContext.request.contextPath}/home">Tất cả</a>
-<a href="${pageContext.request.contextPath}/home?category=B%C3%A1nh%20Hu%E1%BA%BF">Bánh Huế</a>
-<a href="${pageContext.request.contextPath}/home?category=M%E1%BA%AFm%20%26%20Chua">Mắm &amp; Chua</a>
-<a href="${pageContext.request.contextPath}/home?category=Ch%C3%A8%20%26%20Tr%C3%A0">Chè &amp; Trà</a>
-<a href="${pageContext.request.contextPath}/home?category=Qu%C3%A0%20Hu%E1%BA%BF">Quà Huế</a></div>
+<a class="${empty param.category?'active':''}" href="${pageContext.request.contextPath}/home#san-pham">Tất cả</a>
+<c:forEach var="c" items="${categories}">
+<a class="${param.category==c.name?'active':''}" href="${pageContext.request.contextPath}/home?category=${c.name}#san-pham">${c.name}</a>
+</c:forEach></div>
 <div class="grid"><c:forEach var="p" items="${products}">
 <article class="card"><div class="thumb" onclick="showDetail(this)" data-name="${p.name}"
-data-desc="${p.description}" data-price="${p.formattedPrice}" data-img="${pageContext.request.contextPath}/${p.image}">
-<img src="${pageContext.request.contextPath}/${p.image}" alt="${p.name}">
+data-id="${p.id}" data-desc="${p.description}" data-price="${p.formattedPrice}" data-img="${p.image.startsWith('http')?p.image:pageContext.request.contextPath.concat('/').concat(p.image)}">
+<img src="${p.image.startsWith('http')?p.image:pageContext.request.contextPath.concat('/').concat(p.image)}" alt="${p.name}">
 <c:if test="${not empty p.badge}"><span class="pBadge ${p.badge=='Bán chạy'?'hot':''}">${p.badge}</span></c:if></div>
 <div class="cardBody"><h3>${p.name}</h3><p>${p.description}</p>
 <div class="priceRow"><span class="price">${p.formattedPrice}</span><span class="old">${p.oldPrice}</span></div>
 <div class="actions"><button class="ghost" onclick="showDetail(this.closest('.card').querySelector('.thumb'))">Chi tiết</button>
-<form method="post" action="${pageContext.request.contextPath}/cart"><input type="hidden" name="action" value="add">
+<form class="addCartForm" method="post" action="${pageContext.request.contextPath}/cart"><input type="hidden" name="action" value="add">
 <input type="hidden" name="back" value="home"><input type="hidden" name="id" value="${p.id}">
 <button>Thêm vào giỏ</button></form></div></div></article></c:forEach></div>
 <c:if test="${empty products}"><p class="empty">Không tìm thấy sản phẩm nào.</p></c:if>
@@ -85,7 +92,7 @@ xem chi tiết, thêm vào giỏ, đặt hàng COD và trò chuyện với chatb
 
 <section id="faq"><div class="wrap"><h2 class="sectionTitle">Câu hỏi thường gặp</h2>
 <details><summary>Phí giao hàng là bao nhiêu?</summary><p>Phí ship 30.000đ cho đơn dưới 300.000đ, miễn phí ship cho đơn từ 300.000đ.</p></details>
-<details><summary>Thanh toán bằng cách nào?</summary><p>Shop hỗ trợ thanh toán COD, nhận hàng rồi mới trả tiền.</p></details>
+<details><summary>Thanh toán bằng cách nào?</summary><p>Shop hỗ trợ thanh toán tiền mặt khi nhận hàng (COD), chuyển khoản bằng mã QR và nhận hàng trực tiếp tại shop.</p></details>
 <details><summary>Bảo quản đặc sản thế nào?</summary><p>Để nơi khô ráo, tránh nắng trực tiếp. Mắm và tôm chua nên để ngăn mát tủ lạnh sau khi mở.</p></details>
 <details><summary>Thời gian giao hàng bao lâu?</summary><p>Shop giao hàng toàn quốc trong 2-4 ngày. Đơn từ 300.000đ được miễn phí ship.</p></details>
 </div></section>
@@ -97,32 +104,59 @@ xem chi tiết, thêm vào giỏ, đặt hàng COD và trò chuyện với chatb
 </div><p style="margin-top:28px">© Huế Vị — Hương vị cố đô trong từng món quà</p></div></footer>
 
 <div id="overlay" onclick="closeCart()"></div>
-<aside id="drawer"><div class="drawerHead"><h2>Giỏ hàng</h2>
-<button class="ghost" onclick="closeCart()">✕</button></div>
+<aside id="drawer"><div class="drawerHead"><h2>🛒 Giỏ hàng</h2>
+<button class="drawerClose" onclick="closeCart()">✕</button></div>
 <div class="drawerBody">
 <c:if test="${empty cartItems}"><p class="empty">Giỏ hàng trống.</p></c:if>
 <c:forEach var="i" items="${cartItems}"><div class="cartItem">
-<img src="${pageContext.request.contextPath}/${i.product.image}" alt="${i.product.name}">
-<div style="flex:1"><h4>${i.product.name}</h4><span class="price">${i.subtotal}</span>
-<div class="qty">
+<img src="${i.product.image.startsWith('http')?i.product.image:pageContext.request.contextPath.concat('/').concat(i.product.image)}" alt="${i.product.name}">
+<div style="flex:1"><h4>${i.product.name}</h4>
+<div class="cartItemRow"><span class="price">${i.subtotal}</span>
+<div class="qtyBox">
 <form method="post" action="${pageContext.request.contextPath}/cart"><input type="hidden" name="action" value="dec">
 <input type="hidden" name="back" value="home"><input type="hidden" name="id" value="${i.product.id}"><button>−</button></form>
 <b>${i.qty}</b>
 <form method="post" action="${pageContext.request.contextPath}/cart"><input type="hidden" name="action" value="inc">
 <input type="hidden" name="back" value="home"><input type="hidden" name="id" value="${i.product.id}"><button>+</button></form>
-<form method="post" action="${pageContext.request.contextPath}/cart" style="margin-left:auto"><input type="hidden" name="action" value="remove">
+</div></div>
+<div class="cartItemActions">
+<form method="post" action="${pageContext.request.contextPath}/cart"><input type="hidden" name="action" value="remove">
 <input type="hidden" name="back" value="home"><input type="hidden" name="id" value="${i.product.id}">
-<button class="ghost">Xóa</button></form></div></div></div></c:forEach></div>
-<div class="drawerFoot"><p><span>Tạm tính</span><b>${cartSubtotal}</b></p>
+<button class="cartCancel">Huỷ ×</button></form>
+<button class="cartEdit" onclick="closeCart()">Sửa</button>
+</div></div></div></c:forEach></div>
+<div class="drawerFoot">
+<form class="voucherForm" method="post" action="${pageContext.request.contextPath}/cart">
+<input type="hidden" name="action" value="applyVoucher"><input type="hidden" name="back" value="home">
+<input name="code" placeholder="Mã voucher (thử HUEVI10)" value="${voucherCode}">
+<button class="ghost">Áp dụng</button></form>
+<c:if test="${not empty voucherMsg}"><p class="hint">${voucherMsg}</p></c:if>
+<p><span>Tạm tính</span><b>${cartSubtotal}</b></p>
 <p><span>Phí ship</span><b>${cartShip}</b></p>
+<p><span>Giảm giá voucher</span><b>-${discount}</b></p>
 <p class="hint">Miễn phí ship cho đơn từ 300.000đ</p>
-<p class="grand"><span>Tổng cộng</span><span>${cartTotal}</span></p>
-<button onclick="openCheckout()" ${empty cartItems?'disabled':''}>Thanh toán</button></div></aside>
+<p class="grand"><span>Tiền hàng <small>${cartCount} món</small></span><span>${cartTotal}</span></p>
+<div class="drawerBtns">
+<button class="addMoreBtn" onclick="closeCart()">+ Thêm món</button>
+<a class="payBtn" href="${pageContext.request.contextPath}/checkout">Thanh toán</a>
+</div></div></aside>
 
 <div class="modal" id="detailModal" onclick="if(event.target===this)this.style.display='none'">
 <div class="modalCard"><button class="closeX" onclick="document.getElementById('detailModal').style.display='none'">✕</button>
 <img id="dImg" alt=""><div class="modalBody"><h2 id="dName"></h2><p id="dDesc" style="color:var(--muted);line-height:1.6"></p>
-<p class="price" id="dPrice"></p></div></div></div>
+<p class="price" id="dPrice"></p>
+<h3>Đánh giá của khách hàng</h3><div id="dReviews"></div>
+<h3>Viết đánh giá</h3>
+<form class="form" method="post" action="${pageContext.request.contextPath}/review">
+<input type="hidden" name="productId" id="dProductId">
+<input name="customerName" required placeholder="Tên của bạn">
+<select name="rating"><option value="5">★★★★★ (5 sao)</option><option value="4">★★★★☆ (4 sao)</option>
+<option value="3">★★★☆☆ (3 sao)</option><option value="2">★★☆☆☆ (2 sao)</option><option value="1">★☆☆☆☆ (1 sao)</option></select>
+<input name="comment" required placeholder="Nhận xét của bạn về sản phẩm">
+<button>Gửi đánh giá</button></form></div></div></div>
+<div id="allReviews" hidden><c:forEach var="r" items="${reviews}">
+<div class="reviewItem" data-product="${r.productId}"><b>${r.customerName}</b>
+<span class="stars">${r.stars}</span><p>${r.comment}</p></div></c:forEach></div>
 
 <div class="modal" id="checkoutModal" onclick="if(event.target===this)this.style.display='none'">
 <div class="modalCard"><div class="modalBody"><h2>Thông tin đặt hàng</h2>
@@ -131,23 +165,93 @@ xem chi tiết, thêm vào giỏ, đặt hàng COD và trò chuyện với chatb
 <input name="customerName" required placeholder="Họ tên">
 <input name="phone" required placeholder="Số điện thoại">
 <input name="address" required placeholder="Địa chỉ giao hàng">
-<p>Tổng thanh toán COD: <b class="price">${cartTotal}</b></p>
-<button>Đặt hàng</button></form></div></div></div>
+<h3>Phương thức thanh toán</h3>
+<label class="payOption"><input type="radio" name="paymentMethod" value="Cash" checked onchange="toggleQR()">
+<span>💵 <b>Cash</b> — Thanh toán tiền mặt khi nhận hàng (COD)</span></label>
+<label class="payOption"><input type="radio" name="paymentMethod" value="QR" onchange="toggleQR()">
+<span>📱 <b>QR</b> — Quét mã QR chuyển khoản</span></label>
+<div id="qrBox" hidden>
+<img id="qrImg" alt="Mã QR thanh toán" width="220" height="220">
+<p>Quét mã QR để thanh toán <b class="price">${cartTotal}</b><br>
+Nội dung chuyển khoản: <b>HUEVI ${cartTotalValue}</b></p></div>
+<p>Tổng thanh toán: <b class="price">${cartTotal}</b></p>
+<button>Tiến hành đặt hàng</button></form></div></div></div>
 
 <script>
-function openCart(){document.getElementById('drawer').classList.add('open');document.getElementById('overlay').style.display='block';}
+async function openCart(){
+ try{
+  const res=await fetch('${pageContext.request.contextPath}/home');
+  const doc=new DOMParser().parseFromString(await res.text(),'text/html');
+  const fresh=doc.getElementById('drawer');
+  if(fresh)document.getElementById('drawer').innerHTML=fresh.innerHTML;
+ }catch(e){}
+ document.getElementById('drawer').classList.add('open');
+ document.getElementById('overlay').style.display='block';
+}
 function closeCart(){document.getElementById('drawer').classList.remove('open');document.getElementById('overlay').style.display='none';}
 function openCheckout(){closeCart();document.getElementById('checkoutModal').style.display='flex';}
 function showDetail(el){document.getElementById('dName').textContent=el.dataset.name;
 document.getElementById('dDesc').textContent=el.dataset.desc;
 document.getElementById('dPrice').textContent=el.dataset.price;
 document.getElementById('dImg').src=el.dataset.img;
+document.getElementById('dProductId').value=el.dataset.id;
+const list=[...document.querySelectorAll('#allReviews .reviewItem')]
+ .filter(r=>r.dataset.product===el.dataset.id);
+document.getElementById('dReviews').innerHTML=list.length?
+ list.map(r=>'<div class="reviewItem">'+r.innerHTML+'</div>').join(''):
+ '<p style="color:var(--muted)">Chưa có đánh giá nào cho sản phẩm này.</p>';
 document.getElementById('detailModal').style.display='flex';}
+function toggleQR(){const qr=document.querySelector('input[name=paymentMethod]:checked').value==='QR';
+document.getElementById('qrBox').hidden=!qr;
+if(qr)document.getElementById('qrImg').src=
+ 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&data='+
+ encodeURIComponent('HUEVI thanh toan ${cartTotalValue} VND');}
 if(new URLSearchParams(location.search).get('openCart'))openCart();
 </script>
 
+<div id="cartToast">Đã thêm vào giỏ hàng</div>
+<script>
+document.querySelectorAll('.addCartForm').forEach(function(form){
+ form.addEventListener('submit',async function(e){
+  e.preventDefault();
+  const data=new URLSearchParams(new FormData(form));
+  data.append('ajax','1');
+  const res=await fetch(form.getAttribute('action'),{method:'POST',
+   headers:{'Content-Type':'application/x-www-form-urlencoded'},body:data});
+  const result=await res.json();
+  if(result.stockFull){
+   const toast=document.getElementById('cartToast');
+   toast.textContent='Sản phẩm đã hết hàng hoặc đã đạt số lượng tồn kho';
+   clearTimeout(window.cartToastTimer);
+   toast.classList.add('show');
+   window.cartToastTimer=setTimeout(function(){toast.classList.remove('show');},3000);
+   return;
+  }
+  if(result.loginRequired){
+   const toast=document.getElementById('cartToast');
+   toast.textContent='Vui lòng đăng nhập để thêm vào giỏ hàng';
+   clearTimeout(window.cartToastTimer);
+   toast.classList.add('show');
+   setTimeout(function(){location.href='${pageContext.request.contextPath}/auth?mode=login';},3000);
+   return;
+  }
+  let badge=document.querySelector('.cartBadge');
+  if(!badge){badge=document.createElement('span');badge.className='cartBadge';
+   document.querySelector('.cartBtn').appendChild(badge);}
+  badge.textContent=result.count;
+  const toast=document.getElementById('cartToast');
+  toast.classList.add('show');
+  clearTimeout(window.cartToastTimer);
+  window.cartToastTimer=setTimeout(function(){toast.classList.remove('show');},2200);
+ });
+});
+</script>
+<c:choose><c:when test="${not empty sessionScope.admin}">
+<button id="chatBtn" title="Trả lời tin nhắn khách hàng" onclick="location.href='${pageContext.request.contextPath}/admin#tinnhan'">✉️<span class="dot"></span></button>
+</c:when><c:otherwise>
 <button id="chatBtn" onclick="toggleChat()">💬<span class="dot"></span></button>
-<div id="chatBox"><div id="chatHead"><span class="avatar">H</span>
+</c:otherwise></c:choose>
+<c:if test="${empty sessionScope.admin}"><div id="chatBox"><div id="chatHead"><span class="avatar">H</span>
 <div>Trợ lý Huế Vị<br><small style="font-weight:400">Thường trả lời ngay</small></div>
 <span style="margin-left:auto;cursor:pointer" onclick="toggleChat()">✕</span></div>
 <div id="chatMsgs"><div class="bot">Dạ chào bạn! Mình là trợ lý của Huế Vị. Bạn muốn hỏi giá, phí ship hay cách đặt hàng ạ?</div></div>
@@ -156,7 +260,7 @@ if(new URLSearchParams(location.search).get('openCart'))openCart();
 <button onclick="quickAsk('Cách đặt hàng như thế nào?')">Cách đặt hàng</button>
 <button onclick="quickAsk('Thanh toán bằng cách nào?')">Thanh toán</button></div>
 <div id="chatInput"><input id="chatText" placeholder="Nhập tin nhắn..." onkeydown="if(event.key==='Enter')sendChat()">
-<button onclick="sendChat()">Gửi</button></div></div>
+<button onclick="sendChat()">Gửi</button></div></div></c:if>
 <script>const CTX="${pageContext.request.contextPath}";</script>
 <script src="${pageContext.request.contextPath}/js/chat.js"></script>
 </body></html>

@@ -9,7 +9,7 @@
 
 <main class="pageWrap"><h1>✅ Đặt hàng thành công!</h1>
 <p>Cảm ơn <b>${customerName}</b>. Mã đơn: <b>${orderId}</b>. Shop sẽ gọi xác nhận qua số ${phone}.</p>
-<a href="${pageContext.request.contextPath}/home">Về trang chủ</a></main>
+<a href="${pageContext.request.contextPath}/home">Về trang chủ</a><p>Phương thức thanh toán: <b>${paymentMethod}</b></p></main>
 
 
 <button id="chatBtn" onclick="toggleChat()">💬<span class="dot"></span></button>

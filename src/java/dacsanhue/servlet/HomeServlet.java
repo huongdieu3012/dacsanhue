@@ -1,8 +1,10 @@
 package dacsanhue.servlet;
-import dacsanhue.dao.ProductDAO;
+import dacsanhue.dao.*;
+import dacsanhue.model.Voucher;
 import jakarta.servlet.*; import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.*; import java.io.IOException; import java.util.*; import dacsanhue.model.*;
-import dacsanhue.dao.ProductDAO;
+import dacsanhue.dao.*;
+import dacsanhue.model.Voucher;
 /** Controller trang chu: nhan request, goi DAO, dat du lieu vao request, forward sang JSP (View). */
 @WebServlet(name="HomeServlet",urlPatterns={"/home",""})
 public class HomeServlet extends HttpServlet {
@@ -30,7 +32,15 @@ public class HomeServlet extends HttpServlet {
   req.setAttribute("cartSubtotal",String.format("%,d đ",total).replace(',','.'));
   req.setAttribute("cartShip",ship==0?"Miễn phí":String.format("%,d đ",ship).replace(',','.'));
   req.setAttribute("cartTotal",String.format("%,d đ",total+ship).replace(',','.'));
-  req.setAttribute("cartTotalValue",total+ship);
+  Integer discountPercent=(Integer)req.getSession().getAttribute("discountPercent");
+  long discount=discountPercent==null?0:total*discountPercent/100;
+  req.setAttribute("discount",String.format("%,d đ",discount).replace(',','.'));
+  req.setAttribute("voucherCode",req.getSession().getAttribute("voucherCode"));
+  req.setAttribute("voucherMsg",req.getSession().getAttribute("voucherMsg"));
+  req.getSession().removeAttribute("voucherMsg");
+  req.setAttribute("cartTotal",String.format("%,d đ",total+ship-discount).replace(',','.'));
+  req.setAttribute("cartTotalValue",total+ship-discount);
+  req.setAttribute("reviews",new AdminDAO().getReviews());
   req.getRequestDispatcher("/views/home.jsp").forward(req,resp);
  }
 }
