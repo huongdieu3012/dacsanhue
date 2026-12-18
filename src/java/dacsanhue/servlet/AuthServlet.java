@@ -2,7 +2,6 @@ package dacsanhue.servlet;
 import dacsanhue.dao.AdminDAO; import dacsanhue.model.User;
 import jakarta.servlet.*; import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.*; import java.io.IOException;
-/** Dang ky / dang nhap khach hang. */
 @WebServlet("/auth")
 public class AuthServlet extends HttpServlet {
  protected void doGet(HttpServletRequest req,HttpServletResponse resp) throws ServletException,IOException {

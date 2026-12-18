@@ -30,6 +30,7 @@
 <span>🏪 <b>Nhận hàng trực tiếp tại shop</b></span></label>
 <div id="qrBox" hidden><img id="qrImg" alt="Mã QR chuyển khoản" width="220" height="220">
 <p>Quét mã QR để thanh toán <b class="price">${cartTotal}</b><br>
+MB Bank: <b>0365343404</b> - PHAN THI HUONG DIEU<br>
 Nội dung chuyển khoản: <b>HUEVI ${cartTotalValue}</b></p></div>
 <p class="hint">Chuyển khoản: cửa hàng sẽ liên hệ xác nhận thanh toán sau khi bạn đặt hàng.</p>
 </section></div>
@@ -70,6 +71,7 @@ document.getElementById('shipText').textContent=pickup?'Miễn phí':'${cartShip
 document.getElementById('totalText').textContent=total.toLocaleString('vi-VN')+' đ';
 document.getElementById('totalInput').value=total;
 if(qr)document.getElementById('qrImg').src=
- 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&data='+
- encodeURIComponent('HUEVI thanh toan ${cartTotalValue} VND');}
+ 'https://img.vietqr.io/image/MB-0365343404-compact2.png?amount=${cartTotalValue}'+
+ '&addInfo='+encodeURIComponent('HUEVI ${cartTotalValue}')+
+ '&accountName='+encodeURIComponent('PHAN THI HUONG DIEU');}
 </script></body></html>
