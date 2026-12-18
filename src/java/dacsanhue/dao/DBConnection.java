@@ -1,12 +1,21 @@
 package dacsanhue.dao;
-import java.sql.*;
-/** Ket noi MySQL bang JDBC. Sua USER/PASS cho dung may cua ban. */
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+
 public class DBConnection {
- private static final String URL="jdbc:mysql://localhost:3306/dac_san_hue?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Ho_Chi_Minh";
- private static final String USER="root";
- private static final String PASS=""; // XAMPP mac dinh de trong; MySQL cai rieng thi dien mat khau cua ban
- public static Connection getConnection() throws Exception {
-  Class.forName("com.mysql.cj.jdbc.Driver");
-  return DriverManager.getConnection(URL,USER,PASS);
- }
+    private static String env(String key, String defaultValue) {
+        String value = System.getenv(key);
+        return value == null || value.isBlank() ? defaultValue : value;
+    }
+
+    private static final String URL = env("DB_URL",
+            "jdbc:mysql://localhost:3306/dac_san_hue?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Ho_Chi_Minh");
+    private static final String USER = env("DB_USER", "root");
+    private static final String PASS = env("DB_PASS", "");
+
+    public static Connection getConnection() throws Exception {
+        Class.forName("com.mysql.cj.jdbc.Driver");
+        return DriverManager.getConnection(URL, USER, PASS);
+    }
 }
