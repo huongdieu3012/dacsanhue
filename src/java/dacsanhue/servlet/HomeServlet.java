@@ -9,6 +9,12 @@ public class HomeServlet extends HttpServlet {
  protected void doGet(HttpServletRequest req,HttpServletResponse resp) throws ServletException,IOException {
   String keyword=req.getParameter("keyword");
   String category=req.getParameter("category");
+  String categoryId=req.getParameter("categoryId");
+  if(categoryId!=null && !categoryId.isBlank()){
+   int id=Integer.parseInt(categoryId);
+   for(Category c:new CategoryDAO().getAll())
+    if(c.getId()==id) category=c.getName();
+  }
   List<Product> products;
   if(keyword!=null && !keyword.isBlank()) products=dao.search(keyword);
   else if(category!=null && !category.isBlank()) products=dao.getByCategory(category);
@@ -19,7 +25,6 @@ public class HomeServlet extends HttpServlet {
   else if("name".equals(sort)) products.sort(Comparator.comparing(Product::getName));
   req.setAttribute("products",products);
   req.setAttribute("keyword",keyword); req.setAttribute("category",category); req.setAttribute("sort",sort);
-  // Du lieu cho ngan keo gio hang tren trang chu
   Map<Integer,Integer> cart=(Map<Integer,Integer>)req.getSession().getAttribute("cart");
   List<CartItem> items=new ArrayList<>(); long total=0; int count=0;
   if(cart!=null) for(var e:cart.entrySet()){ Product pr=dao.getById(e.getKey());
@@ -37,6 +42,8 @@ public class HomeServlet extends HttpServlet {
   req.getSession().removeAttribute("voucherMsg");
   req.setAttribute("cartTotal",String.format("%,d đ",total+ship-discount).replace(',','.'));
   req.setAttribute("cartTotalValue",total+ship-discount);
+  String userName=(String)req.getSession().getAttribute("userName");
+  req.setAttribute("canReview",userName!=null&&new AdminDAO().hasOrder(userName));
   req.setAttribute("reviews",new AdminDAO().getReviews());
   req.setAttribute("feedbacks",new AdminDAO().getFeedbacks());
   req.setAttribute("categories",new CategoryDAO().getAll());

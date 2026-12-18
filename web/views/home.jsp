@@ -40,9 +40,9 @@
 <option value="name" ${sort=='name'?'selected':''}>Tên A-Z</option></select>
 <button>Tìm kiếm</button></form>
 <div class="chips">
-<a class="${empty param.category?'active':''}" href="${pageContext.request.contextPath}/home#san-pham">Tất cả</a>
+<a class="${empty param.categoryId?'active':''}" href="${pageContext.request.contextPath}/home#san-pham">Tất cả</a>
 <c:forEach var="c" items="${categories}">
-<a class="${param.category==c.name?'active':''}" href="${pageContext.request.contextPath}/home?category=${c.name}#san-pham">${c.name}</a>
+<a class="${param.categoryId==c.id?'active':''}" href="${pageContext.request.contextPath}/home?categoryId=${c.id}#san-pham">${c.name}</a>
 </c:forEach></div>
 <div class="grid"><c:forEach var="p" items="${products}">
 <article class="card"><div class="thumb" onclick="showDetail(this)" data-name="${p.name}"
@@ -175,13 +175,24 @@ xem chi tiết, thêm vào giỏ, đặt hàng COD và trò chuyện với chatb
 <p class="price" id="dPrice"></p>
 <h3>Đánh giá của khách hàng</h3><div id="dReviews"></div>
 <h3>Viết đánh giá</h3>
+<c:choose>
+<c:when test="${canReview}">
 <form class="form" method="post" action="${pageContext.request.contextPath}/review">
 <input type="hidden" name="productId" id="dProductId">
-<input name="customerName" required placeholder="Tên của bạn">
+<input value="${sessionScope.userName}" readonly>
 <select name="rating"><option value="5">★★★★★ (5 sao)</option><option value="4">★★★★☆ (4 sao)</option>
 <option value="3">★★★☆☆ (3 sao)</option><option value="2">★★☆☆☆ (2 sao)</option><option value="1">★☆☆☆☆ (1 sao)</option></select>
 <input name="comment" required placeholder="Nhận xét của bạn về sản phẩm">
-<button>Gửi đánh giá</button></form></div></div></div>
+<button>Gửi đánh giá</button></form>
+</c:when>
+<c:when test="${empty sessionScope.userName}">
+<p style="color:var(--muted)">Vui lòng đăng nhập và đặt hàng trước khi đánh giá.</p>
+<a class="payBtn" href="${pageContext.request.contextPath}/auth?mode=login">Đăng nhập</a>
+</c:when>
+<c:otherwise>
+<p style="color:var(--muted)">Bạn cần đặt hàng trước khi đánh giá sản phẩm.</p>
+</c:otherwise>
+</c:choose></div></div></div>
 <div id="allReviews" hidden><c:forEach var="r" items="${reviews}">
 <div class="reviewItem" data-product="${r.productId}"><b>${r.customerName}</b>
 <span class="stars">${r.stars}</span><p>${r.comment}</p></div></c:forEach></div>
@@ -238,6 +249,14 @@ if(new URLSearchParams(location.search).get('openCart'))openCart();
 </script>
 
 <div id="cartToast">Đã thêm vào giỏ hàng</div>
+<c:if test="${not empty param.review}"><script>
+(function(){
+ const toast=document.getElementById('cartToast');
+ toast.textContent='${param.review=='ok'?'Đã gửi đánh giá':param.review=='needLogin'?'Vui lòng đăng nhập và đặt hàng trước khi đánh giá':'Bạn cần đặt hàng trước khi đánh giá sản phẩm'}';
+ toast.classList.add('show');
+ setTimeout(function(){toast.classList.remove('show');},3000);
+})();
+</script></c:if>
 <script>
 document.querySelectorAll('.addCartForm').forEach(function(form){
  form.addEventListener('submit',async function(e){

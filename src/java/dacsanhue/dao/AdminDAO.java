@@ -66,10 +66,27 @@ public class AdminDAO {
     rs.getString("customer_name"),rs.getInt("rating"),rs.getString("content"),
     String.valueOf(rs.getTimestamp("created_at"))));
   }catch(Exception e){}
-  if(list.isEmpty()) return FEEDBACKS;
-  return list;
+  java.util.List<dacsanhue.model.Feedback> result=new java.util.ArrayList<>();
+  for(dacsanhue.model.Feedback f:FEEDBACKS){
+   boolean saved=false;
+   for(dacsanhue.model.Feedback d:list){
+    if(d.getCustomerName().equals(f.getCustomerName())
+     &&d.getRating()==f.getRating()
+     &&d.getContent().equals(f.getContent())){ saved=true; break; } }
+   if(!saved) result.add(f); }
+  result.addAll(list);
+  return result;
  }
  public long getRevenue(){ return getOrders().stream().mapToLong(Order::getTotal).sum(); }
+ public boolean hasOrder(String customerName){
+  if(customerName==null||customerName.isBlank()) return false;
+  try(Connection c=DBConnection.getConnection();
+   PreparedStatement ps=c.prepareStatement(
+    "SELECT id FROM don_hang WHERE customer_name=? AND (status IS NULL OR status<>'Đã hủy') LIMIT 1")){
+   ps.setString(1,customerName.trim());
+   try(ResultSet rs=ps.executeQuery()){ return rs.next(); }
+  }catch(Exception e){ return false; }
+ }
 
  public List<User> getUsers(){
   try(Connection c=DBConnection.getConnection();
