@@ -1,8 +1,6 @@
 package dacsanhue.dao;
 import dacsanhue.model.*;
 import java.sql.*; import java.util.*;
-/** Du lieu quan tri: don hang, nguoi dung, voucher, danh gia, doanh thu.
- * Co du lieu du phong khi chua noi database de trang van demo duoc. */
 public class AdminDAO {
  private static final List<User> USERS=new ArrayList<>(List.of(
   new User(1,"Quản trị viên","0900000000","admin@huevi.vn","Admin"),
@@ -26,6 +24,7 @@ public class AdminDAO {
   new Review(9,8,"Anh Phúc",5,"Hạt sen bở thơm, nấu chè rất ngon.")));
  private static final List<Order> ORDERS=new ArrayList<>();
  private static final List<Message> MESSAGES=new ArrayList<>();
+ private static final List<dacsanhue.model.Feedback> FEEDBACKS=new ArrayList<>();
  private static final Map<String,String[]> ACCOUNTS=new HashMap<>(Map.of(
   "demo@huevi.vn",new String[]{"Khách Demo","0900000000","123456"}));
 
@@ -54,6 +53,7 @@ public class AdminDAO {
   }catch(Exception e){}
  }
  public void insertFeedback(String name,int rating,String content){
+  FEEDBACKS.add(0,new dacsanhue.model.Feedback(FEEDBACKS.size()+1,name,rating,content,""));
   exec("INSERT INTO feedbacks(customer_name,rating,content) VALUES(?,?,?)",
    name,String.valueOf(rating),content);
  }
@@ -66,6 +66,7 @@ public class AdminDAO {
     rs.getString("customer_name"),rs.getInt("rating"),rs.getString("content"),
     String.valueOf(rs.getTimestamp("created_at"))));
   }catch(Exception e){}
+  if(list.isEmpty()) return FEEDBACKS;
   return list;
  }
  public long getRevenue(){ return getOrders().stream().mapToLong(Order::getTotal).sum(); }
